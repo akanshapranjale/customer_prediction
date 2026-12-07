@@ -38,15 +38,18 @@ if st.button("Predict"):
     if 'SeniorCitizen' in data:
         data['SeniorCitizen'] = 1 if senior == "Yes" else 0
 
-    for col in columns:
-        if contract in col or internet in col or payment in col or partner in col or paperless in col:
-            if col.endswith("_Yes") or col.endswith("_No"):
-                if (partner == "Yes" and "Partner_Yes" in col) or (partner == "No" and "Partner_No" in col):
-                    data[col] = 1
-                if (paperless == "Yes" and "PaperlessBilling_Yes" in col) or (paperless == "No" and "PaperlessBilling_No" in col):
-                    data[col] = 1
-            else:
-                data[col] = 1
+    # FIXED: Use exact column names, not 'in' matching
+    # This prevents "No" from matching OnlineSecurity_No, etc.
+    if f"Contract_{contract}" in data:
+        data[f"Contract_{contract}"] = 1
+    if f"InternetService_{internet}" in data:
+        data[f"InternetService_{internet}"] = 1
+    if f"PaymentMethod_{payment}" in data:
+        data[f"PaymentMethod_{payment}"] = 1
+    if f"Partner_{partner}" in data:
+        data[f"Partner_{partner}"] = 1
+    if f"PaperlessBilling_{paperless}" in data:
+        data[f"PaperlessBilling_{paperless}"] = 1
 
     df_input = pd.DataFrame([data])
     df_input = df_input[columns]
