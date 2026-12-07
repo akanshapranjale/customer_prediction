@@ -2,12 +2,22 @@ import streamlit as st
 import pickle
 import pandas as pd
 
+st.set_page_config(page_title="Customer Churn Prediction", page_icon="💜", layout="centered")
+
+st.markdown("""
+<style>
+.stApp { background: linear-gradient(180deg, #FFF5F7 0%, #EBF4FF 100%); }
+h1 { color: #6B46C1 !important; text-align: center; }
+.stButton>button { background: linear-gradient(90deg, #805AD5, #D53F8C); color: white; border-radius: 20px; height: 50px; font-size: 18px; font-weight: bold; border: none; width: 100%; }
+</style>
+""", unsafe_allow_html=True)
+
 model = pickle.load(open('churn_model.pkl', 'rb'))
 scaler = pickle.load(open('scaler.pkl', 'rb'))
 columns = pickle.load(open('columns.pkl', 'rb'))
 
-st.title("Customer Churn Prediction 📱")
-st.write("Customer will go or stay? Check it!")
+st.markdown("<h1>💜 Customer Churn Prediction</h1>", unsafe_allow_html=True)
+st.markdown("<p style='text-align:center; font-size:18px; color:grey;'>Kya ye customer hume chhod ke jayega? Chalo check karte hai!</p>", unsafe_allow_html=True)
 
 tenure = st.slider("Tenure (Months)", 0, 72, 12)
 monthly = st.number_input("Monthly Charges", 0, 200, 70)
@@ -17,13 +27,11 @@ internet = st.selectbox("Internet Service", ["DSL", "Fiber optic", "No"])
 payment = st.selectbox("Payment Method", ["Electronic check", "Mailed check", "Bank transfer (automatic)", "Credit card (automatic)"])
 
 if st.button("Predict"):
-    # Create 1 empty row
     data = {col: 0 for col in columns}
     data['tenure'] = tenure
     data['MonthlyCharges'] = monthly
     data['TotalCharges'] = total
 
-    # whichever user select make it 1
     for col in columns:
         if contract in col or internet in col or payment in col:
             data[col] = 1
