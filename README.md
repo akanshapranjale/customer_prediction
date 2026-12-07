@@ -1,37 +1,50 @@
-# 📱 Customer Churn Prediction
+# Customer Churn Prediction
 
-## Business Problem
-Getting a new customer is 5x more expensive than retaining an old one.
-The goal of this project is to predict which telecom customer is going to leave, so the company can offer them a discount / offer in time and retain them.
+A machine learning project that predicts whether a customer will churn (leave the service) or not, based on customer behaviour and subscription details.
 
-## Dataset
-- **Source:** Telco Customer Churn Dataset
-- **Records:** 7,043 customers
-- **Columns:** 21
+This project includes data cleaning, EDA, model training, hyperparameter tuning, and a Streamlit web application for live prediction.
 
-## Data Cleaning
-- Converted `TotalCharges` to numeric, invalid values converted to NaN using `errors='coerce'`.
-- Dropped missing rows using `dropna()` because only 11 rows were missing (0.15%), so it does not affect the data.
+## Demo
+Run the app locally and enter customer details to get instant prediction - Churn or No Churn.
 
-## Model Comparison
+## Features Used
+- Age
+- Gender
+- Tenure
+- Usage Frequency
+- Support Calls
+- Payment Delay
+- Subscription Type
+- Contract Length
+- Total Spend
+- Last Interaction
 
-| Model | Accuracy | Churn Recall | Precision | F1-Score |
-| :--- | :--- | :--- | :--- | :--- |
-| Balanced Logistic Regression | 73.13% | **79%** | - | - |
-| Random Forest | 78.54% | 48% | - | - |
+## Models Explored
+- Random Forest (Final Model)
+- XGBoost
+- Logistic Regression
+- Decision Tree
+- KNN, SVM, Naive Bayes
 
-## Final Model Selection
-Final model selected is **Balanced Logistic Regression**, because in Churn, **Recall** is most important. Losing a customer is more costly for the company, so we want to catch as many churning customers as possible, even if accuracy is slightly lower.
+## Final Model & Results
+Random Forest with Grid Search tuning.
 
-**Important Features:** Contract Type, Tenure, Monthly Charges
+- Accuracy: 0.94
+- Precision: 0.90
+- Recall: 1.00
+- F1 Score: 0.95
+
+## Web Application
+Streamlit app with:
+- Input form for customer details
+- Live prediction
+- Churn / No Churn result with probability
 
 ## Tech Stack
-Python, Pandas, Scikit-learn, Streamlit
+- Python, pandas, numpy
+- matplotlib, seaborn
+- scikit-learn, XGBoost
+- imbalanced-learn (SMOTE)
+- Streamlit
 
-## Live Demo
-[Click here to view Live App](https://customer-prediction.streamlit.app)
-
-## How to Run
-```bash
-pip install -r requirements.txt
-streamlit run app.py
+## Project Structure
