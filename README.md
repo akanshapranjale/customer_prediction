@@ -69,6 +69,10 @@ customer_prediction/
 ```bash
 pip install -r requirements.txt
 python -m streamlit run app.py
+
+## Screenshots
+# Model result
 <img width="1917" height="1137" alt="result_ss" src="https://github.com/user-attachments/assets/c11c7911-786b-421d-8ef9-de89ad76d2fe" />
+# App result
 <img width="1917" height="1103" alt="app_ss" src="https://github.com/user-attachments/assets/45e96c4d-5c19-48ec-937f-209eb4d199c0" />
 
