@@ -17,7 +17,7 @@ scaler = pickle.load(open('scaler.pkl', 'rb'))
 columns = pickle.load(open('columns.pkl', 'rb'))
 
 st.markdown("<h1>💜 Customer Churn Prediction</h1>", unsafe_allow_html=True)
-st.markdown("<p style='text-align:center; font-size:18px; color:grey;'>Kya ye customer hume chhod ke jayega? Chalo check karte hai!</p>", unsafe_allow_html=True)
+st.markdown("<p style='text-align:center; font-size:18px; color:grey;'>Will this customer leave us? Let's check it out!</p>", unsafe_allow_html=True)
 
 tenure = st.slider("Tenure (Months)", 0, 72, 12)
 monthly = st.number_input("Monthly Charges", 0, 200, 70)
