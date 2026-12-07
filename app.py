@@ -44,7 +44,7 @@ if st.button("Predict"):
     pred = model.predict(df_scaled)[0]
     prob = model.predict_proba(df_scaled)[0][1]
 
-     if pred == 1:
+    if pred == 1:
         st.markdown(f"<div style='background-color:#FEB2B2; padding:20px; border-radius:15px; text-align:center; color:#000000; font-size:20px; font-weight:bold;'>⚠️ Customer will CHURN! Chance: {prob*100:.1f}%</div>", unsafe_allow_html=True)
     else:
         st.markdown(f"<div style='background-color:#9AE6B4; padding:20px; border-radius:15px; text-align:center; color:#000000; font-size:20px; font-weight:bold;'>✅ Customer Will Stay! Churn Chance: {prob*100:.1f}%</div>", unsafe_allow_html=True)
