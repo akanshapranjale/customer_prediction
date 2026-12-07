@@ -7,7 +7,7 @@ scaler = pickle.load(open('scaler.pkl', 'rb'))
 columns = pickle.load(open('columns.pkl', 'rb'))
 
 st.title("Customer Churn Prediction 📱")
-st.write("Customer will go or stay? Check karo!")
+st.write("Customer will go or stay? Check it!")
 
 tenure = st.slider("Tenure (Months)", 0, 72, 12)
 monthly = st.number_input("Monthly Charges", 0, 200, 70)
