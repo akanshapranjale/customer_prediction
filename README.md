@@ -76,3 +76,4 @@ python -m streamlit run app.py
 # App result
 <img width="1917" height="1103" alt="app_ss" src="https://github.com/user-attachments/assets/45e96c4d-5c19-48ec-937f-209eb4d199c0" />
 
+🚀 Live Demo: https://customerprediction-bes26qcfgrt6zvrljptfgr.streamlit.app/
