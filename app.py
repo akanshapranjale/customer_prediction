@@ -26,16 +26,27 @@ total = st.number_input("Total Charges", 0, 10000, 1000)
 contract = st.selectbox("Contract", ["Month-to-month", "One year", "Two year"])
 internet = st.selectbox("Internet Service", ["DSL", "Fiber optic", "No"])
 payment = st.selectbox("Payment Method", ["Electronic check", "Mailed check", "Bank transfer (automatic)", "Credit card (automatic)"])
+senior = st.selectbox("Senior Citizen", ["No", "Yes"])
+partner = st.selectbox("Partner", ["No", "Yes"])
+paperless = st.selectbox("Paperless Billing", ["No", "Yes"])
 
 if st.button("Predict"):
     data = {col: 0 for col in columns}
     data['tenure'] = tenure
     data['MonthlyCharges'] = monthly
     data['TotalCharges'] = total
+    if 'SeniorCitizen' in data:
+        data['SeniorCitizen'] = 1 if senior == "Yes" else 0
 
     for col in columns:
-        if contract in col or internet in col or payment in col:
-            data[col] = 1
+        if contract in col or internet in col or payment in col or partner in col or paperless in col:
+            if col.endswith("_Yes") or col.endswith("_No"):
+                if (partner == "Yes" and "Partner_Yes" in col) or (partner == "No" and "Partner_No" in col):
+                    data[col] = 1
+                if (paperless == "Yes" and "PaperlessBilling_Yes" in col) or (paperless == "No" and "PaperlessBilling_No" in col):
+                    data[col] = 1
+            else:
+                data[col] = 1
 
     df_input = pd.DataFrame([data])
     df_input = df_input[columns]
