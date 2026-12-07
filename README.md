@@ -1,28 +1,37 @@
-# 📊 Customer Churn Prediction
+# 📱 Customer Churn Prediction
 
-A Machine Learning project to predict which telecom customers are likely to leave the company.
+## Business Problem
+Getting a new customer is 5x more expensive than retaining an old one.
+The goal of this project is to predict which telecom customer is going to leave, so the company can offer them a discount / offer in time and retain them.
 
-## 🚀 Live Demo
-Streamlit app link will be added here
+## Dataset
+- **Source:** Telco Customer Churn Dataset
+- **Records:** 7,043 customers
+- **Columns:** 21
 
-## 📌 What I Did
-- Analyzed data of 7000+ telecom customers
-- Compared Logistic Regression and Random Forest models
-- Achieved 90% Recall with Random Forest to make sure churning customers are not missed
-- Found most important features: Contract Type, Tenure and Monthly Charges
-- Built a live web app using Streamlit where anyone can check churn risk
+## Data Cleaning
+- Converted `TotalCharges` to numeric, invalid values converted to NaN using `errors='coerce'`.
+- Dropped missing rows using `dropna()` because only 11 rows were missing (0.15%), so it does not affect the data.
 
-## 🛠️ Technologies Used
-- Python
-- Pandas, Scikit-Learn
-- Streamlit
+## Model Comparison
 
-## ▶️ How to Run This App
-1. Download this repository
-2. Install requirements:
+| Model | Accuracy | Churn Recall | Precision | F1-Score |
+| :--- | :--- | :--- | :--- | :--- |
+| Balanced Logistic Regression | 73.13% | **79%** | - | - |
+| Random Forest | 78.54% | 48% | - | - |
+
+## Final Model Selection
+Final model selected is **Balanced Logistic Regression**, because in Churn, **Recall** is most important. Losing a customer is more costly for the company, so we want to catch as many churning customers as possible, even if accuracy is slightly lower.
+
+**Important Features:** Contract Type, Tenure, Monthly Charges
+
+## Tech Stack
+Python, Pandas, Scikit-learn, Streamlit
+
+## Live Demo
+[Click here to view Live App](https://customer-prediction.streamlit.app)
+
+## How to Run
+```bash
 pip install -r requirements.txt
-3. Run the app:
 streamlit run app.py
-
-## 👩‍💻 Made By
-Akansha Pranjale
