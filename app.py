@@ -6,9 +6,10 @@ st.set_page_config(page_title="Customer Churn Prediction", page_icon="💜", lay
 
 st.markdown("""
 <style>
-.stApp { background: linear-gradient(180deg, #FFF5F7 0%, #EBF4FF 100%); }
+.stApp { background-color: #FFFFFF; }
 h1 { color: #6B46C1 !important; text-align: center; }
-.stButton>button { background: linear-gradient(90deg, #805AD5, #D53F8C); color: white; border-radius: 20px; height: 50px; font-size: 18px; font-weight: bold; border: none; width: 100%; }
+label, p, span { color: #1A202C !important; }
+.stButton>button { background: linear-gradient(90deg, #805AD5, #D53F8C); color: white !important; border-radius: 20px; height: 50px; font-size: 18px; font-weight: bold; border: none; width: 100%; }
 </style>
 """, unsafe_allow_html=True)
 
